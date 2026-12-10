@@ -222,3 +222,26 @@ test('zero volume is applied after unmute restores a provider level', () => {
   assert.equal(volume, 0);
   assert.deepEqual(calls, ['unmute', 0]);
 });
+
+test('an empty queue creates the player without videoId or start, which the real API rejects', async t => {
+  const previous = { window: globalThis.window, document: globalThis.document, location: globalThis.location };
+  class StrictPlayer {
+    constructor(id, given) {
+      // Mirrors YouTube's API: a videoId key (even undefined) or a start without a video throws.
+      if ('videoId' in given || 'start' in given.playerVars) throw new Error('Invalid video id');
+      setTimeout(() => given.events.onReady({ target: this }), 0);
+    }
+    getIframe() { return { setAttribute() {} }; }
+    destroy() {}
+  }
+  globalThis.window = { YT: { Player: StrictPlayer } };
+  globalThis.document = { getElementById: () => ({ replaceChildren() {} }), createElement: () => ({}) };
+  globalThis.location = { origin: 'http://127.0.0.1:5173' };
+  let ready, error;
+  const promise = new Promise(resolve => { ready = resolve; });
+  const adapter = new YouTubePlayer({ onReady: ready, onState() {}, onError: message => { error = message; ready(); }, onAutoplayBlocked() {} });
+  t.after(() => { adapter.destroy(); for (const [key, value] of Object.entries(previous)) { if (value === undefined) delete globalThis[key]; else globalThis[key] = value; } });
+  await adapter.initialize(); await promise;
+  assert.equal(error, undefined);
+  assert.equal(adapter.ready, true);
+});

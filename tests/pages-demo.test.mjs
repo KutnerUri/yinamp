@@ -42,3 +42,20 @@ test('static demo does not pretend to search or expose personal libraries', asyn
   }
   assert.deepEqual(await request('/api/search-suggestions?q=Madonna').json(), []);
 });
+
+test('first-time demo visitors get Cautiously Optimistic queued from its opening song, once', async () => {
+  const { seedFirstVisit } = await import('../src/pages-seed.js');
+  const { initialState, STORAGE_KEY } = await import('../src/core.js');
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+  seedFirstVisit(storage);
+  const state = initialState(JSON.parse(values.get(STORAGE_KEY)));
+  assert.equal(state.playlist.length, 13);
+  assert.equal(state.selectedId, '76Icetv7CZc');
+  assert.equal(state.playlist[0].id, '76Icetv7CZc');
+  assert.equal(state.activePlaylist.title, 'Cautiously Optimistic');
+  values.set(STORAGE_KEY, JSON.stringify({ version: 2, playlist: [] }));
+  seedFirstVisit(storage);
+  assert.deepEqual(JSON.parse(values.get(STORAGE_KEY)).playlist, []);
+  seedFirstVisit({ getItem() { throw new Error('blocked'); } });
+});

@@ -113,13 +113,19 @@ export const DEMO_PLAYLISTS = [
   {
     "id": "PLMrWTiYNwCNkQsJcxg4tsR0rytX0sp_5r",
     "title": "Cautiously Optimistic",
-    "subtitle": "12 tracks",
+    "subtitle": "13 tracks",
     "source": "music",
     "kind": "playlist",
     "partial": true,
     "thumbnail": "https://i.ytimg.com/vi/d3fPtHZ-n7c/hqdefault.jpg",
     "url": "https://music.youtube.com/playlist?list=PLMrWTiYNwCNkQsJcxg4tsR0rytX0sp_5r",
     "tracks": [
+      {
+        "id": "76Icetv7CZc",
+        "title": "Jacqueline Taïeb — Le cœur au bout des doigts",
+        "duration": 159,
+        "start": 0
+      },
       {
         "id": "d3fPtHZ-n7c",
         "title": "Different Now",

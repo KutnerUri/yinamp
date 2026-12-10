@@ -102,8 +102,10 @@ export class YouTubePlayer {
       const initialTrack = this.pending?.track;
       this.player = new YT.Player('youtube-player', {
         width: '100%', height: '100%',
-        videoId: initialTrack?.id,
-        playerVars: { origin: location.origin, playsinline: 1, controls: 1, rel: 0, start: initialTrack?.start ?? 0 },
+        // The API throws "Invalid video id" for an empty queue if `videoId` is present but undefined,
+        // or if `start` is given without a video, so both are left out when there is no track.
+        ...(initialTrack ? { videoId: initialTrack.id } : {}),
+        playerVars: { origin: location.origin, playsinline: 1, controls: 1, rel: 0, ...(initialTrack ? { start: initialTrack.start ?? 0 } : {}) },
         events: {
           onReady: event => {
             if (generation !== this.generation) return;
