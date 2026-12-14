@@ -36,8 +36,6 @@ const structuredData = {
 const values = {
   title: 'Yinamp — Winamp-style music player for YouTube',
   description, siteUrl, repoUrl, image,
-  // Google Search Console ownership token for the demo's URL-prefix property (public by design).
-  googleVerification: 'c_65gtO5NzbmPFhvR7kkY-1wM0badmHUVpBmureBer8',
 };
 // Already safe inside <script>: JSON with "<" escaped, so it is inserted as is.
 const raw = { structuredData: JSON.stringify(structuredData).replace(/</g, '\\u003c') };
