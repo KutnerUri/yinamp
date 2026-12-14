@@ -8,11 +8,10 @@ work/qa/
 # Local Claude Code settings and worktrees
 .claude/
 
-# Generated demo and local credentials
+# Generated demo and local credentials. .env itself is committed: public demo settings only.
 dist/
 release/
 build-info.json
-.env
 .env.*
 !.env.example
 *.log
